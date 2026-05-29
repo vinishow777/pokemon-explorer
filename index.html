@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir para o inicio">
+      <span class="brand__mark">PK</span>
+      <span>Pokemon Explorer</span>
+    </a>
+
+    <nav class="nav" aria-label="Menu principal">
+      <a href="#personagens">Pokemons</a>
+      <a href="#api">API</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__content">
+        <p class="eyebrow">API publica + JavaScript</p>
+        <h1>Pokemons carregados em tempo real pela PokeAPI</h1>
+        <p>
+          Uma pagina front-end desenvolvida com HTML, CSS e JavaScript puro,
+          consumindo dados reais da PokeAPI para gerar cards dinamicos.
+        </p>
+        <a class="button" href="#personagens">Ver pokemons</a>
+      </div>
+    </section>
+
+    <section class="section intro" id="api">
+      <div>
+        <p class="eyebrow">Como funciona</p>
+        <h2>Dados vindos diretamente da API</h2>
+      </div>
+      <p>
+        O JavaScript usa <strong>fetch</strong> para buscar dados no endpoint
+        <code>https://pokeapi.co/api/v2/pokemon</code>. Depois disso, cada card
+        e criado no DOM com <strong>createElement</strong> e inserido na tela com
+        <strong>appendChild</strong>.
+      </p>
+    </section>
+
+    <section class="section characters-section" id="personagens" aria-labelledby="characters-title">
+      <div class="section__header">
+        <div>
+          <p class="eyebrow">Cards dinamicos</p>
+          <h2 id="characters-title">Pokemons</h2>
+        </div>
+
+        <div class="actions" aria-label="Filtros de pokemons">
+          <button class="filter-button active" type="button" data-type="all">Todos</button>
+          <button class="filter-button" type="button" data-type="fire">Fogo</button>
+          <button class="filter-button" type="button" data-type="water">Agua</button>
+          <button class="filter-button" type="button" data-type="grass">Planta</button>
+          <button class="filter-button" type="button" data-type="electric">Eletrico</button>
+        </div>
+      </div>
+
+      <div class="status-message" id="statusMessage" role="status">Carregando pokemons...</div>
+      <div class="characters-grid" id="charactersGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div>
+        <p class="eyebrow">Escolha do tema</p>
+        <h2>Por que Pokemon?</h2>
+      </div>
+      <p>
+        Pokemon marcou os anos 90 e 2000 e possui uma API gratuita, sem token,
+        com imagens, nomes, tipos e atributos dos personagens. Isso facilita a
+        demonstracao de consumo de dados em tempo real e a criacao automatica dos cards.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Projeto academico de Web Development Front-End | HTML, CSS e JavaScript</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

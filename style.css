@@ -1,0 +1,366 @@
+:root {
+  --bg: #102033;
+  --bg-soft: #173a5e;
+  --panel: #ffffff;
+  --text: #f6fbff;
+  --muted: #c9d9e8;
+  --ink: #182235;
+  --ink-muted: #5b6879;
+  --accent: #ffcc01;
+  --accent-dark: #2f6db5;
+  --red: #e3352a;
+  --water: #4592c4;
+  --grass: #69b34c;
+  --electric: #f5c542;
+  --poison: #8e44ad;
+  --line: rgba(255, 255, 255, 0.16);
+  --shadow: 0 18px 50px rgba(9, 25, 44, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(18px, 4vw, 56px);
+  background: rgba(16, 32, 51, 0.9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.brand__mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #102033;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: 0.86rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 8vw, 100px) clamp(18px, 4vw, 56px);
+  background:
+    linear-gradient(90deg, rgba(16, 32, 51, 0.96) 0%, rgba(16, 32, 51, 0.82) 48%, rgba(16, 32, 51, 0.35) 100%),
+    url("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png") right 14% center / min(48vw, 520px) no-repeat,
+    var(--bg-soft);
+}
+
+.hero__content {
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-size: clamp(2.35rem, 7vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 12px;
+  color: inherit;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.hero p,
+.intro p,
+.about p {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.button,
+.filter-button {
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 0 20px;
+  color: #102033;
+  background: var(--accent);
+  box-shadow: 0 10px 24px rgba(255, 204, 1, 0.26);
+}
+
+.section {
+  padding: clamp(44px, 7vw, 84px) clamp(18px, 4vw, 56px);
+}
+
+.intro,
+.about {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 760px);
+  gap: clamp(24px, 6vw, 74px);
+  align-items: start;
+  background: #0d1929;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+code {
+  color: #102033;
+  background: var(--accent);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.92em;
+}
+
+.characters-section {
+  color: var(--ink);
+  background: #f0f4f8;
+}
+
+.section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.characters-section .eyebrow {
+  color: var(--accent-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-button {
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: #dce7f2;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  color: #102033;
+  background: var(--accent);
+}
+
+.status-message {
+  min-height: 24px;
+  margin-bottom: 18px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.character-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #d9e2ef;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.character-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 22px;
+  background: #e7eef6;
+}
+
+.character-card__body {
+  padding: 18px;
+}
+
+.character-card h3 {
+  min-height: 52px;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.badge::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+}
+
+.badge--fire::before {
+  background: var(--red);
+}
+
+.badge--water::before {
+  background: var(--water);
+}
+
+.badge--grass::before {
+  background: var(--grass);
+}
+
+.badge--electric::before {
+  background: var(--electric);
+}
+
+.badge--poison::before {
+  background: var(--poison);
+}
+
+.character-info {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.character-info div {
+  display: grid;
+  gap: 2px;
+}
+
+.character-info dt {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.character-info dd {
+  margin: 0;
+}
+
+.footer {
+  padding: 24px clamp(18px, 4vw, 56px);
+  color: var(--muted);
+  background: #0a1320;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .section__header,
+  .intro,
+  .about {
+    display: block;
+  }
+
+  .nav {
+    margin-top: 14px;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .hero {
+    min-height: auto;
+    background:
+      linear-gradient(180deg, rgba(16, 32, 51, 0.95), rgba(16, 32, 51, 0.82)),
+      url("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png") right 16px top 34px / 160px no-repeat,
+      var(--bg-soft);
+    padding-top: 150px;
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+
+  .filter-button {
+    flex: 1 1 130px;
+  }
+}
